@@ -1,0 +1,46 @@
+<Window x:Class="Ahm09ControlCenter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajazz Ahm09 Max - Control Center" Height="520" Width="820"
+        Background="#121417" Foreground="#F3F4F6" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="AJAZZ AHM09 MAX — CONTROL CENTER" FontSize="20" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,16"/>
+        <TabControl Grid.Row="1" Background="#1E2229" BorderBrush="#2D333B">
+            <TabItem Header="Equalizer">
+                <StackPanel Margin="16">
+                    <TextBlock Text="10-Band Audio Equalizer &amp; DSP Presets" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <ComboBox x:Name="PresetSelector" Width="220" HorizontalAlignment="Left" SelectionChanged="PresetSelector_SelectionChanged">
+                        <ComboBoxItem Content="Flat (Default)" IsSelected="True"/>
+                        <ComboBoxItem Content="FPS Gaming Boost"/>
+                        <ComboBoxItem Content="Bass &amp; Music"/>
+                        <ComboBoxItem Content="Cinema Surround"/>
+                    </ComboBox>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Sound Settings">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Master Output &amp; Microphone Gain (NAudio)" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <TextBlock Text="Master Volume"/>
+                    <Slider x:Name="MasterVolumeSlider" Minimum="0" Maximum="100" Value="80" ValueChanged="MasterVolumeSlider_ValueChanged" Margin="0,4,0,16"/>
+                    <TextBlock Text="Microphone Sidetone"/>
+                    <CheckBox x:Name="SidetoneToggle" Content="Enable Real-Time Mic Monitoring" Foreground="#E5E7EB"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="RGB Lighting">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Headset Earcup LED Effects" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <ComboBox x:Name="RgbModeSelector" Width="220" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="Static Cyan" IsSelected="True"/>
+                        <ComboBoxItem Content="Spectrum Cycle"/>
+                        <ComboBoxItem Content="Breathing Pulse"/>
+                        <ComboBoxItem Content="LED Off"/>
+                    </ComboBox>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
